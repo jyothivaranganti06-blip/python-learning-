@@ -127,46 +127,195 @@
 # d1=Dog("YEONTAN")
 # d1.bark()
 
-class Person:
-    def __init__(self,name,age):
-        self.name=name
-        self.age=age
-    def display(self):
-        print("name:",self.name)
-        print("age:",self.age)
-class Student(Person):
-    def study(self):
-        print("student is studying")
-s1=Student("jyothi",20)
-s1.display()
-s1.study()
+# class Person:
+#     def __init__(self,name,age):
+#         self.name=name
+#         self.age=age
+#     def display(self):
+#         print("name:",self.name)
+#         print("age:",self.age)
+# class Student(Person):
+#     def study(self):
+#         print("student is studying")
+# s1=Student("jyothi",20)
+# s1.display()
+# s1.study()
 
-#multiple inheritance
-class Father:
-    def skills(self):
-        print("gardening")
-class Mother:
-    def talent (self):
-        print("cooking")
+# #multiple inheritance
+# class Father:
+#     def skills(self):
+#         print("gardening")
+# class Mother:
+#     def talent (self):
+#         print("cooking")
 
-class Child(Father,Mother):
-    pass
-c1=Child()
-c1.skills()
-c1.talent()
+# class Child(Father,Mother):
+#     pass
+# c1=Child()
+# c1.skills()
+# c1.talent()
 
-class Camera:
-    def take_photo(self):
-        print("Taking a photo")
-class  Music_player:
-    def music(self):
-        print("plays music")
-class Smart_phone(Camera,Music_player):
-    def make_call(self):
-        print("making a call")
+# class Camera:
+#     def take_photo(self):
+#         print("Taking a photo")
+# class  Music_player:
+#     def music(self):
+#         print("plays music")
+# class Smart_phone(Camera,Music_player):
+#     def make_call(self):
+#         print("making a call")
 
-s1=Smart_phone()
-s1.take_photo()
-s1.music()
-s1.make_call()
+# s1=Smart_phone()
+# s1.take_photo()
+# s1.music()
+# s1.make_call()
 
+#
+# class Father:
+#     def work(self):
+#         print("father is working")
+# class Mother:
+#     def cook(self):
+#         print("mother is cooking")
+# class Child(Father,Mother):
+#     def study(self):
+#         print("studying")
+# c1 = Child()
+# c1.work()
+# c1.cook()
+# c1.study()
+
+# multi-level inheritance : means a class inherits from another child class, creating a chain of inheritance
+# class Grandfather:
+#     def  property(self):
+#         print("Grandfather owns a land")
+# class Father(Grandfather):
+#     def business(self):
+#         print("Father runs a business")
+# class Child(Father):
+#     def study(self):
+#         print("child is studying")
+
+# c1 = Child()
+# c1.property()
+# c1.business()
+# c1.study()
+
+# class Animal:
+#     def eat(self):
+#         print("Animal is eating")
+# class Dog(Animal):
+#     def bark(self):
+#         print("Dog is barking")
+# class Puppy(Dog):
+#     def play(self):
+#         print("puppy is playing")
+# p1 = Puppy()
+# p1.eat()
+# p1.bark()
+# p1.play()
+
+# hierarchical inheritance:one parent class has multiple child classes
+
+# class Animal:
+#     def eat(self):
+#         print("Animal is eating")
+# class Dog(Animal):
+#     def bark(self):
+#         print("dog is barking")
+# class Cat(Dog):
+#     def meow(self):
+#         print("cat is meowing")
+
+# c1 = Cat()
+# d1 = Dog()
+
+# c1.eat()
+# c1.meow()
+
+# d1.eat()
+# d1.bark()
+
+# class Vehicle:
+#     def start(self):
+#         print("vehicle is starting")
+# class Car(Vehicle):
+#     def drive(self):
+#         print("car is driving")
+# class Bike(Vehicle):
+#     def ride(self):
+#         print("bike is riding")
+
+# c1 = Car()
+# b1 = Bike()
+
+# c1.start()
+# c1.drive()
+
+# b1.start()
+# b1.ride()
+
+#hybrid inheritance:it is a combination of two or more types of inheritance
+
+# class Person:
+#     def show_person(self):
+#         print("Iam a person")
+# class Student(Person):
+#     def study(self):
+#         print("I am studying")
+# class Employee(Person):
+#     def work(self):
+#         print("I am working")
+# class WorkingStudent(Student, Employee):
+#     def manage(self):
+#         print("I manage work and studies")
+# w1 = WorkingStudent()
+
+# w1.show_person()
+# w1.study()
+# w1.work()
+# w1.manage()
+
+# class Device:
+#     def power_on(self):
+#         print("Device is ON")
+# class Phone(Device):
+#     def call(self):
+#         print("making a call")
+# class Camera(Device):
+#     def photo(self):
+#         print("taking a photo")
+# class SmartPhone(Phone,Camera):
+#     def internet(self):
+#         print("internet is connected")
+# s1 = SmartPhone()
+
+# s1.power_on()
+# s1.call()
+# s1.photo()
+# s1.internet()
+
+# Method Overriding: c child class provides its own version of a method already defined in its parent class
+# class Animal:
+#     def sound(self):
+#         print("Animal make sound")
+# class DOg(Animal):
+#     def sound(self):
+#         print("Dog barks")
+# a1 = Animal()
+# d1 = DOg()
+
+# a1.sound()
+# d1.sound()
+
+class Vehicle:
+    def start(self):
+        print("vehicle is starting")
+class Car(Vehicle):
+    def start(self):
+        print("car starts with a key")
+v1 = Vehicle()
+c1 = Car()
+
+v1.start()
+c1.start()
