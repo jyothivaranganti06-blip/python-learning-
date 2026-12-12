@@ -431,3 +431,117 @@ c2=Cow()
 d1.sound()
 c1.sound()
 c2.sound()
+
+#polymorphism using a common function
+#example
+class Dog:
+    def sound(self):
+        print("Barking")
+class Cat:
+    def sound(self):
+        print("meowing")
+def make_sound(animal):
+    animal.sound()
+d1=Dog()
+c1=Cat()
+make_sound(d1)
+make_sound(c1)
+
+#polymorphism using built-in functions
+#python len() function behaves differently depending on the object
+print(len("python"))
+print(len([10,20,30]))
+print(len({"name": "jyothi","age":20}))
+
+class Car:
+    def move(self):
+        print("car is driving")
+class Boat:
+    def move(self):
+        print("boat is sailing")
+class Airplane:
+    def move(self):
+        print("airplane is flying")
+c1=Car()
+b1=Boat()
+a1=Airplane()
+def transport(vehicle):
+    vehicle.move()
+transport(c1)
+transport(b1)
+transport(a1)
+
+# payment system
+class UPI:
+    def pay(self,amount):
+        print("paid",amount,"using UPI")
+class CreditCard:
+    def pay(self,amount):
+        print("paid",amount,"using creditcard")
+class Cash:
+    def pay(self,amount):
+        print("paid",amount,"using cash")
+def make_payment(payment_method):
+    payment_method.pay(500)
+
+p1=UPI()
+p2=CreditCard()
+p3=Cash()
+make_payment(p1)
+make_payment(p2)
+make_payment(p3)
+
+#abstraction : means hiding unnecessary implementation details and showing only the essential features to the user
+from abc import ABC, abstractmethod 
+class Animal(ABC):
+    @abstractmethod
+    def sound(self):
+        pass
+class Dog(Animal):
+    def sound(self):
+        print("dog barking")
+class Cat(Animal):
+    def sound(self):
+        print("cat meowing")
+d1=Dog()
+c1=Cat()
+
+d1.sound()
+c1.sound()
+#example
+from abc import ABC, abstractmethod
+class Shape(ABC):
+    @abstractmethod
+    def area(self):
+        pass
+class Rectangle(Shape):
+    def __init__(self,length,width):
+        self.length=length
+        self.width=width
+    def area(self):
+        return self.length*self.width
+r1=Rectangle(10,5)
+print("Area:",r1.area())
+ 
+#Appliances
+from abc import ABC,abstractmethod
+class Appliance(ABC):
+    @abstractmethod
+    def turn_on(self):
+        pass
+class Fan(Appliance):
+    def turn_on(self):
+        print("Fan starts rotating")
+class AC(Appliance):
+    def turn_on(self):
+        print("AC starts cooling")
+class WashingMachine(Appliance):
+    def turn_on(self):
+        print("washing machine starts washing")
+
+f1=Fan()
+a1=AC()
+w1=WashingMachine()
+f1.turn_on()
+a1.turn_on()
+w1.turn_on()
